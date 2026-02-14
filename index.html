@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Lecture: Understanding Pain</title>
+    
+    <!-- Google Fonts: Merriweather for text, Inter for UI elements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hgal-dark': '#0f131a', // Deep charcoal
+                        'hgal-card': '#1e2430', // Slightly lighter for contrast
+                        'hgal-accent': '#4fd1c5', // Teal accent
+                        'hgal-text': '#e2e8f0', // High contrast text
+                        'hgal-muted': '#94a3b8',
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f131a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a5568;
+        }
+
+        /* Animation Classes */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Button Pulse */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(79, 209, 197, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 20px rgba(79, 209, 197, 0.6); transform: scale(1.02); }
+        }
+        
+        .btn-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-900 to-gray-800 min-h-screen text-hgal-text font-serif overflow-x-hidden selection:bg-hgal-accent selection:text-gray-900">
+
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 h-1.5 bg-hgal-accent z-50 transition-all duration-300 shadow-[0_0_10px_rgba(79,209,197,0.7)]" id="progressBar" style="width: 0%"></div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center">
+
+        <!-- Logo Section -->
+        <div class="mb-16 w-full flex justify-center reveal-text active">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="w-auto h-auto max-w-[280px] md:max-w-[400px] object-contain drop-shadow-2xl">
+        </div>
+
+        <!-- Lecture Content -->
+        <!-- Note: Text size is set to responsive large (text-xl md:text-2xl lg:text-[26px]) to meet the 26px requirement on larger screens while maintaining mobile integrity -->
+        <div class="w-full space-y-10 text-lg md:text-2xl lg:text-[26px] leading-relaxed md:leading-[1.8] text-gray-200">
+
+            <!-- Intro -->
+            <p class="reveal-text">
+                👋 <strong>Welcome to this lecture!</strong> Right now, we shall dive into a topic that everyone has felt at some point, but we rarely stop to think about how complex it really is. We are going to explore <strong>Pain</strong>.
+            </p>
+
+            <p class="reveal-text">
+                So, what exactly is pain? 🤔
+            </p>
+
+            <p class="reveal-text">
+                It isn't just "ouch." Pain is a complex, distressing experience. It involves your senses (feeling it), your emotions (how it makes you feel inside), and your cognition (what you think about it).
+            </p>
+
+            <p class="reveal-text">
+                The intensity—how much it hurts—and the "quality" of the pain is different for everyone. It is influenced by your mind (psychological factors) and the world you grew up in (socio-cultural factors). 🌍
+            </p>
+
+            <p class="reveal-text">
+                Believe it or not, pain actually plays a very important <strong>protective role</strong>. 🛡️ From the time you were a tiny baby, you learned to avoid things that hurt. If you touch something hot, pain teaches you not to do it again.
+            </p>
+
+            <p class="reveal-text">
+                Imagine if you couldn't feel pain. That happens sometimes, like in spinal cord injuries. When sensation is lost in a part of the body, a person might not know they are injured. Because they lack that natural "Ouch! Stop!" warning, they might suffer extensive tissue damage without even realizing it. 🚑
+            </p>
+
+            <p class="reveal-text">
+                Nurses meet patients in pain everywhere—in hospitals (acute care), clinics (outpatient), nursing homes (long-term care), and even inside people's homes. Because of this, nurses must have the knowledge and skills to assess pain, use strategies to stop it, and check if those strategies worked.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Okay, let’s now move on to a very important concept called "The Fifth Vital Sign".
+            </p>
+
+            <p class="reveal-text">
+                You know the traditional vital signs doctors check, right? Heartbeat, temperature, breathing... well, pain management is considered <em>so</em> important that the American Pain Society coined the phrase: <strong>"Pain: The 5th Vital Sign"</strong>. 🖐️
+            </p>
+
+            <p class="reveal-text">
+                This means writing down a patient's pain level is just as important as writing down their blood pressure! It suggests that checking for pain should be automatic—just like checking a pulse.
+            </p>
+
+            <p class="reveal-text">
+                Nurses work together with other health professionals to give pain relief, see if it works, and speak up for the patient (act as an advocate) if the medicine isn't helping. Plus, the nurse acts as a teacher 🎓, helping the patient and their family learn how to manage pain themselves.
+            </p>
+
+            <p class="reveal-text">
+                Here is a "Golden Rule" definition you must remember: <strong>Pain is whatever the person says it is, existing whenever the experiencing person says it does.</strong>
+            </p>
+
+            <p class="reveal-text">
+                This means pain is <em>subjective</em>. You can't see it on an X-ray. The patient is the boss—the best authority—on their own pain. If they say it hurts, we believe them. That is how we validate pain. ✅
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Now that we understand what pain is, let’s talk about where it comes from.
+            </p>
+
+            <p class="reveal-text">
+                We can describe the <strong>Sources or Causes of Pain</strong> under three classifications:
+            </p>
+
+            <p class="reveal-text">
+                <strong>1. Physical Causes</strong> 🤕<br>
+                These can come from outside or inside the body. "Noxious stimuli" (that’s a fancy word for things that harm the body) irritate nerve endings. For example, extreme heat 🌡️ or cold ❄️ on the skin causes pain. Also, things like bleeding (hemorrhage) or fluid buildup can press on nerves and hurt.
+            </p>
+
+            <p class="reveal-text">
+                <strong>2. Psychological Causes</strong> 🧠<br>
+                This is when the mind influences pain. For example, if someone is unable to handle a very stressful situation, it might manifest as physical pain. Pain from psychological sources can be an emotional response or an attempt to cope with a threat to how a person functions.
+            </p>
+
+            <p class="reveal-text">
+                <strong>3. Environmental Causes</strong> 🔊<br>
+                People didn't pay much attention to this in the past, but now we know that things like loud noise and high-frequency sounds can actually cause pain sensation! This kind of stimulus can make existing pain feel even more intense.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Let’s now dive into the different <em>Types of Pain</em>.
+            </p>
+
+            <p class="reveal-text">
+                Pain is usually categorized by how long it lasts (duration), where it is (location), and what caused it (etiology). We generally recognize three basic categories:
+            </p>
+
+            <p class="reveal-text">
+                🔴 <strong>1. Acute Pain</strong><br>
+                This is recent pain. It usually happens with a specific injury—like a cut or a broken bone. It signals that damage has occurred. It’s useful because it grabs your attention and teaches you to avoid that danger next time! Usually, acute pain goes away as the injury heals.
+            </p>
+
+            <p class="reveal-text">
+                By definition, we say acute pain lasts from seconds up to <strong>6 months</strong>. However, this 6-month rule is a bit controversial. 🤔 Why? Because most injuries heal in a few weeks!
+            </p>
+
+            <p class="reveal-text">
+                Think about it: If a wound should heal in 3 weeks, but the patient is still hurting, we should probably treat it as chronic pain rather than waiting for 6 months to pass. Waiting that long just causes needless suffering.
+            </p>
+
+            <p class="reveal-text">
+                <strong>⚠️ Effects of Acute Pain:</strong><br>
+                Unrelieved acute pain is bad for the whole body. It triggers the "Stress Response" (fight or flight). This affects the heart, lungs, stomach, and immune system.
+            </p>
+
+            <p class="reveal-text">
+                The body increases its metabolism and heart rate (cardiac output). It produces more cortisol (stress hormone) and holds onto fluids. This can lead to heart attacks, lung infections, or blood clots (thromboembolism).
+            </p>
+
+            <p class="reveal-text">
+                For a young, healthy person, this stress is okay. But for an elderly or very sick person? It can be dangerous. It stops them from taking deep breaths or moving around. Relieving this pain helps them recover faster! 🚀
+            </p>
+
+            <p class="reveal-text">
+                🟠 <strong>2. Chronic (Non-Malignant) Pain</strong><br>
+                This is constant or intermittent pain that lasts <em>beyond</em> the expected healing time. It’s often hard to find the specific cause.
+            </p>
+
+            <p class="reveal-text">
+                We define it as lasting <strong>6 months or longer</strong> (though remember, 6 months is just an arbitrary number). Unlike acute pain, Chronic pain serves <strong>no useful purpose</strong>. 🚫 It doesn't warn you of danger anymore; it just hurts. If it continues, the pain itself becomes the main problem (disorder).
+            </p>
+
+            <p class="reveal-text">
+                <strong>⚠️ Effects of Chronic Pain:</strong><br>
+                It can suppress the immune system (which might even help tumors grow). It often causes depression, anger, and fatigue. 😴
+            </p>
+
+            <p class="reveal-text">
+                Patients might not be able to do the things they love or even dress themselves. Nurses need to understand how this affects the whole family and know what resources can help. (Note: It is safe to use large doses of opioids if needed to control this kind of progressive pain).
+            </p>
+
+            <p class="reveal-text">
+                ⚫ <strong>3. Cancer-Related Pain</strong><br>
+                This can be acute <em>or</em> chronic. It is so common that, after the fear of dying, pain is the second biggest fear for cancer patients. 😟
+            </p>
+
+            <p class="reveal-text">
+                It can be caused by the tumor itself (crushing bones or nerves), or by the treatment (surgery or radiation), or even something unrelated to the cancer. But mostly, it's the tumor causing the trouble.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Next, we’ll look at how we classify pain by Location and Etiology.
+            </p>
+
+            <p class="reveal-text">
+                📍 <strong>By Location:</strong><br>
+                We can name pain by where it is—Headache, Chest pain, Pelvic pain. This helps us communicate. For example, "Chest pain" immediately makes us think of the heart (cardiac care).
+            </p>
+
+            <p class="reveal-text">
+                🔍 <strong>By Etiology (Cause):</strong><br>
+                We can name it by what caused it. For example, "Burn pain" or "Post-herpetic neuralgia" (nerve pain after shingles). This helps doctors predict how the pain will behave and plan the right treatment.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                At this point, it’s important to consider the <em>Pain Mechanism</em>. How does it actually work? ⚙️
+            </p>
+
+            <p class="reveal-text">
+                There are three main parts:
+                1. <strong>Receptors</strong> (sensitive to pain stimuli).
+                2. <strong>Pathways</strong> (nerves sending messages to the brain/spinal cord).
+                3. <strong>The Brain</strong> (which perceives, interprets, and reacts).
+            </p>
+
+            <p class="reveal-text">
+                Pain can be triggered by:
+                <br>🔧 <strong>Mechanical:</strong> Pressure or stretching.
+                <br>🔥 <strong>Thermal:</strong> Extreme heat or cold.
+                <br>🧪 <strong>Chemical:</strong> Chemicals released by injured cells (like <em>prostaglandins</em>—these are powerful chemicals that cause pain).
+            </p>
+
+            <p class="reveal-text">
+                <strong>⚡ The Pain Impulse Pathways</strong><br>
+                Think of nerves as wires.
+                <br><strong>Sensory (Afferent) fibers</strong> send messages TO the brain.
+                <br><strong>Motor (Efferent) fibers</strong> send messages FROM the brain to the muscles.
+            </p>
+
+            <p class="reveal-text">
+                There are two types of sensory wires involved in pain:
+            </p>
+
+            <p class="reveal-text">
+                <strong>1. A-Delta Fibers (Myelinated):</strong> These have a fatty coating (myelin) that makes them super fast! 🏎️ They cause that immediate, sharp, pricking localized pain you feel right when you get hurt.
+            </p>
+
+            <p class="reveal-text">
+                <strong>2. C Fibers (Non-myelinated):</strong> These are slower. 🐢 They cause the dull, throbbing, burning ache that comes <em>after</em> the initial sharp pain.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Now, let me explain the <em>Gate Control Theory</em>. It’s fascinating! 🚪
+            </p>
+
+            <p class="reveal-text">
+                Imagine a gate in your spinal cord.
+            </p>
+
+            <p class="reveal-text">
+                Impulses (pain messages) try to get through this gate to get to the brain. There are special cells called the <strong>Substantia Gelatinosa</strong> that act like the gatekeeper. They can "close the gate" or "open the gate."
+            </p>
+
+            <p class="reveal-text">
+                Here is the trick: If we stimulate large nerve fibers with things like vibration, scratching, cold, or heat, they send messages that tell the gatekeeper to <strong>CLOSE the gate</strong>. 🔒
+            </p>
+
+            <p class="reveal-text">
+                If the gate is closed, the pain message from the small fibers can't get through to the brain!
+            </p>
+
+            <p class="reveal-text">
+                This is why rubbing a bumped shin makes it feel better. Or why massage, ice packs, and distraction work. We are basically hacking the nervous system to close the gate on pain! 🤯
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Finally, let’s look at the <em>Pain Response</em>.
+            </p>
+
+            <p class="reveal-text">
+                Everyone responds differently. Responses can be:
+            </p>
+
+            <p class="reveal-text">
+                💪 <strong>1. Muscle Responses:</strong><br>
+                You might pull away immediately (reflex). Your muscles might get tight to "splint" or protect the injured area. You might rub the area.
+            </p>
+
+            <p class="reveal-text">
+                💓 <strong>2. Autonomic Responses:</strong><br>
+                This is the body's automatic reaction (Sympathetic nervous system). You might get pale, have cold clammy skin, dry lips, and sweat. However, if pain is deep and goes on for a long time, the body might adapt, or the patient might even go into shock.
+            </p>
+
+            <p class="reveal-text">
+                🎭 <strong>3. Behavioral Responses:</strong><br>
+                This is how we act. Interestingly, having <em>more</em> experience with pain doesn't make you tougher.
+            </p>
+
+            <p class="reveal-text">
+                Actually, people who have had a lot of pain in the past are often <strong>more frightened</strong> and anxious about it. They know how bad it can get! They might want relief sooner because they fear the pain getting out of control.
+            </p>
+
+            <p class="reveal-text">
+                Conversely, someone who has never felt severe pain might not be scared of it because they don't know what's coming. The way we respond is a result of all the painful events we've had in our lifetime.
+            </p>
+
+            <!-- NEW CONTENT INSERTION STARTS HERE -->
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Now, let’s talk about something very important: your Emotional State.
+            </p>
+
+            <p class="reveal-text">
+                Did you know that being scared or sad can actually make pain hurt <em>more</em>? 😢
+            </p>
+
+            <p class="reveal-text">
+                <strong>Anxiety and depression</strong> can lower your "pain threshold" (that’s the point where you start feeling pain), which increases how much pain you perceive.
+            </p>
+
+            <p class="reveal-text">
+                Sometimes, doctors even use antidepressants to help reduce pain in patients who are clinically depressed!
+            </p>
+
+            <p class="reveal-text">
+                Anxiety can come from worrying about the illness, the treatment, or even things unrelated to sickness—like trouble at home or work. The most effective way to relieve this kind of pain is by treating the pain itself, not just the anxiety.
+            </p>
+
+            <p class="reveal-text">
+                Just like anxiety comes from fear, <strong>depression</strong> is often linked to chronic pain. Imagine having pain for so long that you lose your job or can't do what you love—that would make anyone depressed. 📉 Relieving the pain can go a long way toward fixing that depression and improving quality of life.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Next up is Culture. 🌍
+            </p>
+
+            <p class="reveal-text">
+                What we believe about pain changes depending on where we grow up!
+            </p>
+
+            <p class="reveal-text">
+                From the time we are little children, we learn from the people around us what is "okay" and what isn't. For example, a child might learn that getting hurt in sports 🏈 is "tough" and shouldn't hurt as much as falling off a bike in a scary crash.
+            </p>
+
+            <p class="reveal-text">
+                Because of this, people from different cultures might feel the exact same pain but react completely differently. Things like age, gender, education, and income also play a role.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Speaking of Age, does it matter? 👵👶
+            </p>
+
+            <p class="reveal-text">
+                Scientists have been arguing about this for a long time! The results are a bit inconsistent.
+            </p>
+
+            <p class="reveal-text">
+                Some researchers say older adults need a bigger "ouch" (noxious stimuli) to feel pain than younger people. Others say there is no difference. And some say elderly people (over 65) report <em>less</em> pain than younger patients. It’s a tricky subject!
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                And what about your Physical Condition?
+            </p>
+
+            <p class="reveal-text">
+                Think about when you are really tired. 😴 If you are weak or fatigued, psychological reactions to pain are usually greater.
+            </p>
+
+            <p class="reveal-text">
+                For example, think of a mother in labor (giving birth). At first, she might be calm. But as she gets tired and anxious that something might be wrong, the pain becomes much harder to bear. Fatigue makes us vulnerable.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                So, how do nurses figure out how bad the pain is? We check the "Characteristics of Pain". 📝
+            </p>
+
+            <p class="reveal-text">
+                A complete assessment includes looking at the patient’s posture (are they hunched over?) and asking them to describe the pain in their own words.
+            </p>
+
+            <p class="reveal-text">
+                Here is the checklist we use:
+            </p>
+
+            <p class="reveal-text">
+                <strong>1. Intensity</strong> 📊<br>
+                This ranges from "none" to "mild discomfort" to "excruciating." Interestingly, there is no direct link between how big the injury is and how much it hurts! It depends on the person’s <strong>pain threshold</strong> (the smallest amount of pain they can feel) and <strong>pain tolerance</strong> (the maximum amount they can handle).
+            </p>
+
+            <p class="reveal-text">
+                <strong>2. Timing</strong> ⏰<br>
+                When did it start? Sudden pain usually means tissue rupture (something broke or burst)—that needs immediate help! 🚑 Pain from ischemia (lack of blood flow) increases gradually. Chronic arthritis pain is often worse in the morning.
+            </p>
+
+            <p class="reveal-text">
+                <strong>3. Location</strong> 📍<br>
+                Point to it! We often use drawings of the human body and ask patients to shade the area that hurts. This helps us see if the pain is radiating (moving) to other parts of the body.
+            </p>
+
+            <p class="reveal-text">
+                <strong>4. Quality</strong> 🔥<br>
+                What does it feel like? Burning? Stabbing? Throbbing? We ask the patient to describe it without giving them clues. If they can't find the words, we might suggest "aching" or "sharp." The words they use can tell us the cause (etiology). For example, "squeezing" chest pain often means a heart attack.
+            </p>
+
+            <p class="reveal-text">
+                <strong>5. Personal Meaning</strong> 💭<br>
+                How does this affect <em>your</em> life? Can you still work? Are you worried about money? Does this pain mean your cancer is spreading? Understanding what the pain "means" to the patient helps us plan the right treatment.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Now, let’s talk about Nursing Management. How do we actually fix it? 👩‍⚕️
+            </p>
+
+            <p class="reveal-text">
+                The nurse helps by giving medicine (pharmacologic) and using natural methods (non-pharmacologic). We also check if it works and teach the family what to do.
+            </p>
+
+            <p class="reveal-text">
+                <strong>🛁 Providing Physical Care:</strong><br>
+                A patient in pain might not be able to brush their teeth or change their clothes. Helping them get clean, changing bed linens, and making them comfortable often makes the pain relief medicine work better! Gentle touch is very reassuring.
+            </p>
+
+            <p class="reveal-text">
+                <strong>😨 Managing Anxiety:</strong><br>
+                If you know what is coming, it is less scary. Nurses explain things to lower the fear. We tell patients: "Don't wait until the pain is unbearable to ask for help!" Pain control works best if we start <em>before</em> the pain gets severe.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                Let’s look at the Medicines (Pharmacologic Interventions). 💊
+            </p>
+
+            <p class="reveal-text">
+                Here are the main types we use:
+            </p>
+
+            <p class="reveal-text">
+                <strong>1. Local Anesthetic Agents</strong> 💉<br>
+                These block the nerve right at the spot. Like a numbing spray for sunburn or a shot before stitches. They can also be injected into the spine (epidural). They work fast!
+            </p>
+
+            <p class="reveal-text">
+                <strong>2. Opioid Analgesic Agents</strong> 🦁<br>
+                These are strong medicines like Morphine, Codeine, and Oxycodone. The goal is to improve quality of life.
+                <br><em>Warning:</em> They can cause side effects like sleepy breathing (Respiratory depression), nausea, and constipation. We give fluids and fiber to help with the constipation.
+            </p>
+
+            <p class="reveal-text">
+                <strong>3. Nonsteroidal Anti-inflammatory Drugs (NSAIDs)</strong> 🦴<br>
+                These are drugs like Ibuprofen. They are great for arthritis and bone pain. Sometimes we combine them with opioids for severe pain.
+            </p>
+
+            <p class="reveal-text">
+                <strong>4. Antidepressants & Anticonvulsants</strong> 🧠<br>
+                Surprise! Medicines usually used for depression (like Elavil) or seizures (like Tegretol) can actually help with pain too! But patients need to know it might take a few weeks to start working.
+            </p>
+
+            <p class="reveal-text text-hgal-accent font-bold mt-8 block">
+                But medicine isn't the only way! Let’s look at Non-Pharmacologic Interventions. 🧘
+            </p>
+
+            <p class="reveal-text">
+                These are natural ways to help. They are low risk and can be very effective when combined with medicine.
+            </p>
+
+            <p class="reveal-text">
+                💆 <strong>Cutaneous Stimulation & Massage:</strong><br>
+                Rubbing the back and shoulders promotes muscle relaxation. It feels good and helps distract the body.
+            </p>
+
+            <p class="reveal-text">
+                🧊🔥 <strong>Ice and Heat Therapies:</strong><br>
+                Ice helps reduce swelling after surgery. Heat increases blood flow to speed up healing.
+                <br><em>Rule:</em> Don't leave ice on for more than 20 minutes! If you do, the body tries to warm up (rebound phenomenon), and it stops working. Also, be careful not to burn or freeze the skin!
+            </p>
+
+            <p class="reveal-text">
+                ⚡ <strong>TENS (Transcutaneous Electrical Nerve Stimulation):</strong><br>
+                This is a cool little battery machine. It uses electrodes on the skin to make a tingling or buzzing sensation. It stimulates the non-pain receptors to block the pain signals!
+            </p>
+
+            <p class="reveal-text">
+                📺 <strong>Distraction:</strong><br>
+                Focusing attention away from pain. Watching TV, listening to the radio, or having visitors can actually increase your pain tolerance (make it more bearable).
+            </p>
+
+            <p class="reveal-text">
+                🌈 <strong>Guided Imagery:</strong><br>
+                This uses your imagination. You close your eyes, breathe slowly, and imagine "breathing out" the tension and pain, while "breathing in" healing energy. It sounds simple, but it really helps relaxation.
+            </p>
+
+            <p class="reveal-text">
+                🏥 <strong>Other Surgical Management:</strong><br>
+                In very extreme cases, doctors might use surgery to stop pain pathways:
+                <br>• <strong>Neurectomy:</strong> Cutting the nerve causing the pain.
+                <br>• <strong>Cordotomy:</strong> Cutting pathways in the spinal cord.
+                <br>• <strong>Lobotomy:</strong> Destroying tissue in the frontal lobes of the brain (this modifies how we feel about the pain).
+            </p>
+
+            <!-- NEW CONTENT INSERTION ENDS HERE -->
+
+            <!-- VIP Section (Continuous Flow) -->
+            <div class="mt-16 pt-10 border-t border-gray-700 w-full reveal-text">
+                <p class="text-hgal-accent font-bold mb-4">
+                    ✨ One last thing before we finish...
+                </p>
+                <p class="mb-6">
+                    Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).
+                    <br>For more details click below:
+                </p>
+                
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <span class="text-3xl animate-bounce">👇</span>
+                    
+                    <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="btn-pulse inline-block bg-hgal-accent hover:bg-teal-400 text-gray-900 font-sans font-bold text-xl py-4 px-12 rounded-full transition-transform transform active:scale-95 no-underline">
+                        Click Here
+                    </a>
+                </div>
+            </div>
+
+            <!-- Spacer for bottom scrolling comfort -->
+            <div class="h-20"></div>
+
+        </div>
+    </main>
+
+    <script>
+        // Progress Bar Logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        });
+
+        // Animation Logic (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed to keep it visible
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+  </html>
